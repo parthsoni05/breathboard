@@ -89,13 +89,17 @@ The four headline outputs (fixed names and order):
 3. **Smoke & Gas SRI** — MQ-135 relative response, 0–100
 4. **CO-Sensitive SRI** — MQ-7 relative response, 0–100 (not CO ppm, not an alarm)
 
-## Deploying (free tiers — check current limits when you deploy)
+## Deployment (live)
 
-- **Database:** Supabase → copy the *transaction pooler* connection string into `DATABASE_URL`
-  with the prefix `postgresql+psycopg://`. Tables are created automatically on first start.
-- **Backend:** any Python host that runs `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-  (e.g. Render, Railway, Fly.io). Set `DATABASE_URL`, `DEVICE_API_KEY`, `CORS_ORIGINS`
-  (your Vercel URL). Free tiers that sleep will drop the first upload after idling.
-- **Frontend:** Vercel → root directory `frontend`, framework Vite, env `VITE_API_URL`.
+| Part | Where | Notes |
+|---|---|---|
+| Database | Supabase Postgres (Mumbai) | Transaction pooler, port 6543. Tables are created on first start |
+| Backend | Render free web service (Singapore), `https://breathboard-api.onrender.com` | Defined in [render.yaml](render.yaml); redeploys on every push to `main` |
+| Frontend | Vercel, root directory `frontend` | Env `VITE_API_URL=https://breathboard-api.onrender.com` |
 
-See [esp32_upload_snippet.md](esp32_upload_snippet.md) for the device side.
+Render environment variables (set in the Render dashboard, never committed):
+`DATABASE_URL` (`postgresql+psycopg://…pooler.supabase.com:6543/postgres`), `DEVICE_API_KEY`,
+`CORS_ORIGINS` (comma-separated, e.g. `https://<your-app>.vercel.app,http://localhost:5173`).
+
+The free Render instance sleeps after ~15 min without requests; the first request afterwards takes
+~50 s. Before a demo, open `/api/health` once or switch the device on a few minutes early.

@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from sqlalchemy import func, select
+from sqlalchemy import Integer, cast, func, select
 from sqlalchemy.orm import Session
 
 from . import calculations as calc
@@ -187,7 +187,7 @@ def reading_history(
 def devices(session: Session = Depends(get_session)) -> list[DeviceStatus]:
     rows = session.execute(
         select(Reading.device_id, func.max(Reading.received_at), func.count(Reading.id),
-               func.max(Reading.simulated))
+               func.max(cast(Reading.simulated, Integer)))
         .group_by(Reading.device_id)
     ).all()
     now = datetime.now(timezone.utc)
