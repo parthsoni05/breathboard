@@ -1,0 +1,23 @@
+# Render Blueprint for the BreathBoard backend (FastAPI).
+# Secrets are NOT stored here: Render asks for the `sync: false` values when the
+# Blueprint is created, and they live only in the Render dashboard.
+services:
+  - type: web
+    name: breathboard-api
+    runtime: python
+    plan: free
+    region: singapore          # closest Render region to the Supabase project (Mumbai)
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    autoDeploy: true           # redeploy on every push to main
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.5"
+      - key: DATABASE_URL      # Supabase transaction-pooler URI (postgresql+psycopg://...:6543/postgres)
+        sync: false
+      - key: DEVICE_API_KEY    # same value as in backend/.env and the ESP32 sketch
+        sync: false
+      - key: CORS_ORIGINS      # dashboard URL(s), e.g. https://breathboard.vercel.app,http://localhost:5173
+        sync: false
