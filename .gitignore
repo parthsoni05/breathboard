@@ -1,0 +1,33 @@
+# --- Secrets (never commit) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Local data ---
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# --- Python ---
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# --- Node / build output ---
+node_modules/
+dist/
+
+# --- Editor / OS / logs ---
+.vscode/
+.idea/
+.DS_Store
+*.log
+
+# --- Private notes (kept locally) ---
+conversation_context*.md
+esp32_upload_snippet.md
