@@ -46,7 +46,7 @@ def test_baseline_gives_zero_everything():
 @pytest.mark.parametrize("version,vrefs", [
     (2, (0.5478, 3.6813, 3.2245)),
     (3, (0.5478, 3.520, 2.233)),
-    (4, (0.280, 2.874, 1.841)),
+    (4, (0.225, 2.874, 1.841)),
 ])
 def test_calibration_constants_and_consistency(version, vrefs):
     c = calc.CALIBRATIONS[version]
