@@ -70,14 +70,14 @@ CALIBRATION_V3 = Calibration(
     mq7_rs_ref_kohm=round(8.0 * (5.0 / 2.233 - 1.0), 4),      # 9.9131
 )
 
-# v4: dust 0.225 V, MQ-135 1.415 V and MQ-7 1.155 V set on 2 Dec 2026 (user-supplied).
+# v4: dust 0.225 V, MQ-135 1.730 V and MQ-7 1.450 V set on 2 Dec 2026 (user-supplied).
 CALIBRATION_V4 = Calibration(
     version=4,
     dust_vref=0.225,    # user-set dust baseline (changed in place, 2 Dec 2026)
-    mq135_vref=1.415,   # user-set MQ-135 baseline (changed in place, 2 Dec 2026)
-    mq135_rs_ref_kohm=round(10.0 * (5.0 / 1.415 - 1.0), 4),   # 25.3357
-    mq7_vref=1.155,     # user-set MQ-7 baseline (changed in place, 2 Dec 2026)
-    mq7_rs_ref_kohm=round(8.0 * (5.0 / 1.155 - 1.0), 4),      # 26.6320
+    mq135_vref=1.730,   # user-set MQ-135 baseline (changed in place, 2 Dec 2026)
+    mq135_rs_ref_kohm=round(10.0 * (5.0 / 1.730 - 1.0), 4),   # 18.9017
+    mq7_vref=1.450,     # user-set MQ-7 baseline (changed in place, 2 Dec 2026)
+    mq7_rs_ref_kohm=round(8.0 * (5.0 / 1.450 - 1.0), 4),      # 19.5862
 )
 
 # Never edit a published version; add a new one so stored readings keep their meaning.
