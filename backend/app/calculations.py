@@ -70,12 +70,12 @@ CALIBRATION_V3 = Calibration(
     mq7_rs_ref_kohm=round(8.0 * (5.0 / 2.233 - 1.0), 4),      # 9.9131
 )
 
-# v4: MQ-7 baseline from 28 Nov 2026; dust 0.225 V and MQ-135 2.470 V set on 2 Dec 2026 (user-supplied).
+# v4: MQ-7 baseline from 28 Nov 2026; dust 0.225 V set on 2 Dec 2026; MQ-135 2.050 V (settled warm idle) set 2 Dec 2026.
 CALIBRATION_V4 = Calibration(
     version=4,
     dust_vref=0.225,    # user-set dust baseline (changed in place, 2 Dec 2026)
-    mq135_vref=2.470,   # user-set MQ-135 baseline (changed in place, 2 Dec 2026)
-    mq135_rs_ref_kohm=round(10.0 * (5.0 / 2.470 - 1.0), 4),   # 10.2429
+    mq135_vref=2.050,   # settled warm-idle MQ-135 baseline (changed in place, 2 Dec 2026)
+    mq135_rs_ref_kohm=round(10.0 * (5.0 / 2.050 - 1.0), 4),   # 14.3902
     mq7_vref=1.841,
     mq7_rs_ref_kohm=round(8.0 * (5.0 / 1.841 - 1.0), 4),      # 13.7273
 )
