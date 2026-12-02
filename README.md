@@ -78,9 +78,29 @@ Upload payload:
 
 ## Where the numbers come from
 
-All formulas live in [backend/app/calculations.py](backend/app/calculations.py) and mirror
-`AQI_Monitoring.ino`. Calibration constants are in the `Calibration` dataclass there; when you
-re-calibrate, add a new version rather than editing v1, so older readings keep their meaning.
+All formulas live in [backend/app/calculations.py](backend/app/calculations.py). Calibration
+constants are versioned `Calibration` profiles (v1–v4); new readings always use
+`CURRENT_CALIBRATION`, whatever `calibration_version` the device sends, and each stored row
+records the version that was applied. Because raw millivolts are stored, readings can be
+recomputed if a profile is corrected.
+
+Active profile (**v4**):
+
+| Sensor | Baseline voltage (Vref) | Reference Rs | RL_eff | Divider |
+|---|---|---|---|---|
+| GP2Y10 dust | 0.300 V | — | — | ×2 |
+| MQ-135 | 2.874 V | 7.3974 kΩ | 10 kΩ | ×2 |
+| MQ-7 | 1.841 V | 13.7273 kΩ | 8 kΩ | ×2 |
+
+How a reading is calculated (sensor voltage = ADC pin voltage × 2, Vc = 5 V):
+
+- **PM2.5** = max(0, (V_dust − 0.300) / 0.005) µg/m³, then mapped to the CPCB PM sub-index
+  (0→0, 30→50, 60→100, 90→200, 120→300, 250→400, 380→500)
+- **Rs** = RL_eff × (5 / V_sensor − 1); **SRI** = clamp(100 × (1 − Rs / Rs_ref), 0, 100)
+- **AQI estimate** = clamp(max(PM sub-index, 5 × SRI_MQ135, 5 × SRI_MQ7), 0, 500)
+
+To recalibrate, add a new `Calibration(version=N, …)`, register it in `CALIBRATIONS`, point
+`CURRENT_CALIBRATION` at it and add it to the tests.
 
 The four headline outputs (fixed names and order):
 

@@ -70,10 +70,10 @@ CALIBRATION_V3 = Calibration(
     mq7_rs_ref_kohm=round(8.0 * (5.0 / 2.233 - 1.0), 4),      # 9.9131
 )
 
-# v4: MQ baseline voltages re-measured 28 Nov 2026 (user-supplied; dust unchanged).
+# v4: MQ baselines re-measured 28 Nov 2026; dust baseline set to 0.300 V on 2 Dec 2026 (user-supplied).
 CALIBRATION_V4 = Calibration(
     version=4,
-    dust_vref=0.5478,
+    dust_vref=0.300,    # user-set dust baseline (changed in place, 2 Dec 2026)
     mq135_vref=2.874,   # corrected from a mistyped 3.031
     mq135_rs_ref_kohm=round(10.0 * (5.0 / 2.874 - 1.0), 4),   # 7.3974
     mq7_vref=1.841,
