@@ -88,13 +88,13 @@ Active profile (**v4**):
 
 | Sensor | Baseline voltage (Vref) | Reference Rs | RL_eff | Divider |
 |---|---|---|---|---|
-| GP2Y10 dust | 0.300 V | — | — | ×2 |
+| GP2Y10 dust | 0.280 V | — | — | ×2 |
 | MQ-135 | 2.874 V | 7.3974 kΩ | 10 kΩ | ×2 |
 | MQ-7 | 1.841 V | 13.7273 kΩ | 8 kΩ | ×2 |
 
 How a reading is calculated (sensor voltage = ADC pin voltage × 2, Vc = 5 V):
 
-- **PM2.5** = max(0, (V_dust − 0.300) / 0.005) µg/m³, then mapped to the CPCB PM sub-index
+- **PM2.5** = max(0, (V_dust − 0.280) / 0.005) µg/m³, then mapped to the CPCB PM sub-index
   (0→0, 30→50, 60→100, 90→200, 120→300, 250→400, 380→500)
 - **Rs** = RL_eff × (5 / V_sensor − 1); **SRI** = clamp(100 × (1 − Rs / Rs_ref), 0, 100)
 - **AQI estimate** = clamp(max(PM sub-index, 5 × SRI_MQ135, 5 × SRI_MQ7), 0, 500)
