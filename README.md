@@ -89,7 +89,7 @@ Active profile (**v4**):
 | Sensor | Baseline voltage (Vref) | Reference Rs | RL_eff | Divider |
 |---|---|---|---|---|
 | GP2Y10 dust | 0.225 V | — | — | ×2 |
-| MQ-135 | 2.874 V | 7.3974 kΩ | 10 kΩ | ×2 |
+| MQ-135 | 2.470 V | 10.2429 kΩ | 10 kΩ | ×2 |
 | MQ-7 | 1.841 V | 13.7273 kΩ | 8 kΩ | ×2 |
 
 How a reading is calculated (sensor voltage = ADC pin voltage × 2, Vc = 5 V):
